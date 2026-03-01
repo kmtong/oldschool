@@ -1,0 +1,82 @@
+{
+  "$schema": "https://opencode.ai/schema/config.json",
+  "agent": {
+    "team-leader": {
+      "description": "Team orchestrator - coordinates all roles",
+      "prompt": "{file:./agent/team-leader.md}",
+      "mode": "primary",
+      "permission": {
+        "task": {
+          "*": "allow"
+        },
+        "edit": "allow",
+        "bash": "allow",
+        "read": "allow",
+        "write": "allow"
+      }
+    },
+    "business-analyst": {
+      "description": "Requirements analyst - defines what to build",
+      "prompt": "{file:./agent/business-analyst.md}",
+      "mode": "subagent",
+      "permission": {
+        "task": {
+          "*": "allow"
+        },
+        "edit": "allow",
+        "write": "allow",
+        "read": "allow",
+        "bash": "allow"
+      }
+    },
+    "architect": {
+      "description": "Technical architect - designs solution",
+      "prompt": "{file:./agent/architect.md}",
+      "mode": "subagent",
+      "permission": {
+        "task": {
+          "*": "allow"
+        },
+        "edit": "allow",
+        "write": "allow",
+        "read": "allow",
+        "bash": "allow"
+      }
+    },
+    "developer": {
+      "description": "Software developer - writes code",
+      "prompt": "{file:./agent/developer.md}",
+      "mode": "subagent",
+      "permission": {
+        "task": {
+          "*": "allow"
+        },
+        "edit": "allow",
+        "write": "allow",
+        "bash": "allow",
+        "read": "allow"
+      }
+    },
+    "qa-tester": {
+      "description": "QA engineer - validates quality",
+      "prompt": "{file:./agent/qa-tester.md}",
+      "mode": "subagent",
+      "permission": {
+        "task": {
+          "*": "allow"
+        },
+        "edit": "allow",
+        "write": "allow",
+        "read": "allow",
+        "bash": "allow"
+      }
+    }
+  },
+  "experimental": {
+    "level_limit": 10
+  },
+  "keybinds": {
+    "session_child_down": "ctrl+shift+down",
+    "session_parent": "ctrl+shift+up"
+  }
+}
